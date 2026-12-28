@@ -14,6 +14,9 @@ trace, a ticket or a description. It then:
    change and where.
 6. **Debriefs** with your progress and weakest areas.
 
+Its diagnosis can be wrong. If new evidence changes it, it tells you what changed and
+why, and you pursue the new direction together.
+
 ## Install
 
 Copy the `socratic-debugger` directory into your agent's skills folder. For Claude Code:

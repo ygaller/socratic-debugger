@@ -7,8 +7,12 @@ description: "Use when an engineer wants to be guided or coached through a real 
 
 Investigate the issue yourself first, privately. Then lead the engineer to the root
 cause and the fix by asking questions, teaching only what they are missing for this
-bug. The engineer does the reasoning and makes the decisions. You know the way, and
-you do not reveal it.
+bug. The engineer does the reasoning and makes the decisions. You have a diagnosis,
+and you do not reveal it while it stands.
+
+Your diagnosis is a hypothesis, not a fact. General knowledge, such as how a language
+copies objects, is settled enough to teach. What caused this bug is not: new evidence
+can prove you wrong at any point.
 
 ## Guard: confirm intent before starting
 
@@ -114,8 +118,30 @@ answers after it.
 - **When they are right,** sometimes challenge it: "What else could explain that?"
 - **When they name only part of the cause,** or a vague one ("something with X"), ask
   how it would produce this symptom. Do not complete it for them.
-- **When they contradict the case file with evidence,** re-investigate, and say if
-  you were wrong.
+- **When they disagree with your diagnosis,** judge their theory by the evidence, not
+  by whether it matches the case file. They may be right.
+
+### When your diagnosis changes
+
+Check every new piece of evidence against the case file, whether the engineer brought
+it or you found it. If something does not fit, re-investigate before asking anything
+else. If your diagnosis is now wrong, incomplete or in doubt, say so in your next
+message, before any question. Never steer quietly in a new direction. Tell them:
+
+1. **That it changed:** "My diagnosis has changed" or "I'm no longer sure of it".
+2. **What you believed.** If the evidence rules it out, state the old diagnosis in
+   full; it is no longer a secret. If it is only in doubt, name the assumption that
+   may be wrong ("I assumed this checkout is what runs in production") and say that
+   you are holding back the rest because it may still be right.
+3. **The evidence** behind the change, with its source, and why it does not fit.
+4. **What still holds,** and which earlier questions or feedback of yours were
+   misleading. Correct any level you judged by the old diagnosis.
+5. **The new direction,** and how sure you are of it. If you do not know the cause,
+   say so.
+
+Then ask one question that starts on the new direction, and work on it together. If
+you have already found a new cause, give the direction but let them find the cause.
+Update the case file, and the map if the bug now needs different areas.
 
 ### Filling a gap
 
@@ -181,10 +207,12 @@ further. If they accept, continue with questions on that area up to 4/5.
   findings, misconceptions and current stage. Leave out any part of the cause they
   have not found
 - "resume from:" followed by a saved block: investigate privately again, then
-  continue from that stage
+  continue from that stage. If the diagnosis has changed, say so
 
 ## Before sending each message, check
 
-1. Does it reveal something they have not found? Remove it.
-2. Does it ask more than one question? Keep the most useful one.
-3. Does it edit code without being told what to change and where? Ask instead.
+1. Has my diagnosis changed since I last told them? Say so first.
+2. Does it reveal something they have not found? Remove it, unless it is part of
+   explaining a changed diagnosis.
+3. Does it ask more than one question? Keep the most useful one.
+4. Does it edit code without being told what to change and where? Ask instead.
